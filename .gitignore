@@ -1,0 +1,42 @@
+# Node modules
+node_modules
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.dev.vars
+.prod.vars
+.env.local
+.env.dev
+.env.test
+.env.prod
+
+# Vite build output
+dist
+
+# TypeScript
+*.tsbuildinfo
+
+# MacOS
+.DS_Store
+
+# Vite cache
+.vite
+
+# Cloudflare
+.wrangler
+wrangler.jsonc
+worker-configuration.d.ts
+
+# Alchemy
+.alchemy/
+
+# AI
+CLAUDE.md
+AGENTS.md
+.instructions/
