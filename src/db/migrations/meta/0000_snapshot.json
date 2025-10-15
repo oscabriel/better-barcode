@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "b9f55dbc-6478-4b79-83a3-39aacbcf89c1",
+  "id": "a1540c3c-fc59-43e3-be16-d09267bad2e0",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "account": {
@@ -326,8 +326,8 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
-    "guestbook_message": {
-      "name": "guestbook_message",
+    "barcode": {
+      "name": "barcode",
       "columns": {
         "id": {
           "name": "id",
@@ -336,32 +336,46 @@
           "notNull": true,
           "autoincrement": false
         },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "message": {
-          "name": "message",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "country": {
-          "name": "country",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "user_id": {
           "name": "user_id",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
+          "autoincrement": false
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "format": {
+          "name": "format",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "input_text": {
+          "name": "input_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "output_data": {
+          "name": "output_data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "share_token": {
+          "name": "share_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
           "autoincrement": false
         },
         "created_at": {
@@ -373,25 +387,39 @@
         }
       },
       "indexes": {
-        "idx_guestbook_created_at": {
-          "name": "idx_guestbook_created_at",
+        "barcode_share_token_unique": {
+          "name": "barcode_share_token_unique",
+          "columns": [
+            "share_token"
+          ],
+          "isUnique": true
+        },
+        "idx_barcode_user_id": {
+          "name": "idx_barcode_user_id",
+          "columns": [
+            "user_id"
+          ],
+          "isUnique": false
+        },
+        "idx_barcode_created_at": {
+          "name": "idx_barcode_created_at",
           "columns": [
             "created_at"
           ],
           "isUnique": false
         },
-        "idx_guestbook_user_id": {
-          "name": "idx_guestbook_user_id",
+        "idx_barcode_share_token": {
+          "name": "idx_barcode_share_token",
           "columns": [
-            "user_id"
+            "share_token"
           ],
           "isUnique": false
         }
       },
       "foreignKeys": {
-        "guestbook_message_user_id_user_id_fk": {
-          "name": "guestbook_message_user_id_user_id_fk",
-          "tableFrom": "guestbook_message",
+        "barcode_user_id_user_id_fk": {
+          "name": "barcode_user_id_user_id_fk",
+          "tableFrom": "barcode",
           "tableTo": "user",
           "columnsFrom": [
             "user_id"

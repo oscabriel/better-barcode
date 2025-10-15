@@ -7,7 +7,7 @@ import path from "node:path";
 export function getLocalD1Path(): string {
 	const miniflareDir = path.resolve(
 		process.cwd(),
-		"../../.alchemy/miniflare/v3/d1/miniflare-D1DatabaseObject",
+		".alchemy/miniflare/v3/d1/miniflare-D1DatabaseObject",
 	);
 
 	if (!fs.existsSync(miniflareDir)) {

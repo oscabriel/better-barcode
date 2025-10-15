@@ -3,17 +3,6 @@
  * These types ensure compatibility with TanStack Form plain object submissions
  */
 
-// Guestbook server function types
-export interface CreateGuestbookMessageInput {
-	name: string;
-	message: string;
-	country: string;
-}
-
-export interface CompleteOnboardingInput {
-	name: string;
-}
-
 // Profile server function types
 export interface UpdateProfileInput {
 	name: string;

@@ -14,7 +14,7 @@ export const SESSION_CACHE_REFRESH_MS = 30_000; // 30 seconds
 
 // Database query limits
 export const DB_LIMITS = {
-	GUESTBOOK_MESSAGES: 100, // Limit to prevent performance issues
+	BARCODE_HISTORY: 100, // Limit to prevent performance issues
 	USER_LOOKUP: 1, // Single user queries
 } as const;
 

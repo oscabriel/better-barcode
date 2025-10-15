@@ -48,15 +48,19 @@ CREATE TABLE `verification` (
 	`updated_at` integer
 );
 --> statement-breakpoint
-CREATE TABLE `guestbook_message` (
+CREATE TABLE `barcode` (
 	`id` integer PRIMARY KEY NOT NULL,
-	`name` text NOT NULL,
-	`message` text NOT NULL,
-	`country` text,
 	`user_id` text,
+	`type` text NOT NULL,
+	`format` text NOT NULL,
+	`input_text` text NOT NULL,
+	`output_data` text NOT NULL,
+	`share_token` text NOT NULL,
 	`created_at` integer NOT NULL,
 	FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade
 );
 --> statement-breakpoint
-CREATE INDEX `idx_guestbook_created_at` ON `guestbook_message` (`created_at`);--> statement-breakpoint
-CREATE INDEX `idx_guestbook_user_id` ON `guestbook_message` (`user_id`);
+CREATE UNIQUE INDEX `barcode_share_token_unique` ON `barcode` (`share_token`);--> statement-breakpoint
+CREATE INDEX `idx_barcode_user_id` ON `barcode` (`user_id`);--> statement-breakpoint
+CREATE INDEX `idx_barcode_created_at` ON `barcode` (`created_at`);--> statement-breakpoint
+CREATE INDEX `idx_barcode_share_token` ON `barcode` (`share_token`);

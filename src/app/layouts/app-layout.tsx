@@ -2,7 +2,6 @@ import type { LayoutProps } from "rwsdk/router";
 import { Header } from "@/app/components/navigation/header";
 import { ClientProviders } from "@/app/providers/client-providers";
 import { link } from "@/lib/utils/links";
-import { OnboardingDialog } from "../pages/guestbook/components/onboarding-dialog";
 
 export function AppLayout({ children, requestInfo }: LayoutProps) {
 	const ctx = requestInfo?.ctx;
@@ -19,11 +18,6 @@ export function AppLayout({ children, requestInfo }: LayoutProps) {
 					</nav>
 				</header>
 				<main className="pt-20">{children}</main>
-
-				{/* Onboarding Dialog */}
-				{ctx?.needsOnboarding && ctx.user && (
-					<OnboardingDialog isOpen={true} userEmail={ctx.user.email} />
-				)}
 			</div>
 		</ClientProviders>
 	);

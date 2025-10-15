@@ -1,11 +1,10 @@
 import type { RouteMiddleware } from "rwsdk/router";
 
 import { auth } from "@/lib/auth";
-import { requireOnboarding } from "@/middleware/onboarding-interruptor";
 
 /**
  * Central application middleware that runs on every request.
- * Handles url context setup, user auth and session loading, and onboarding flow checks.
+ * Handles url context setup, user auth and session loading.
  */
 export const appMiddleware: RouteMiddleware = async ({
 	isAction,
@@ -32,10 +31,5 @@ export const appMiddleware: RouteMiddleware = async ({
 		}
 	} catch (error) {
 		console.warn("Failed to get session:", error);
-	}
-
-	// Skip onboarding check for RSC actions (they don't render UI)
-	if (!isAction) {
-		await requireOnboarding({ ctx, request });
 	}
 };

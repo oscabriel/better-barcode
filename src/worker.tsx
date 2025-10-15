@@ -4,7 +4,8 @@ import { apiRoutes } from "@/api/routes";
 import { Document } from "@/app/document/Document";
 import { setCommonHeaders } from "@/app/document/headers";
 import { AppLayout } from "@/app/layouts/app-layout";
-import { HomePage } from "@/app/pages/guestbook/pages/home-page";
+import { HomePage } from "@/app/pages/barcode/home-page";
+import { SharedBarcodePage } from "@/app/pages/barcode/shared-barcode-page";
 import { NotFound } from "@/app/pages/not-found";
 import { SignIn } from "@/app/pages/sign-in/sign-in-page";
 import { appMiddleware } from "@/middleware/app-middleware";
@@ -25,6 +26,9 @@ export default defineApp([
 			route("/", HomePage),
 			route("/sign-in", [redirectIfAuth, SignIn]),
 			route("/profile", [requireAuth, ProfilePage]),
+			route("/barcode/:shareToken", ({ params }) => (
+				<SharedBarcodePage shareToken={params.shareToken} />
+			)),
 		]),
 		route("*", NotFound),
 	]),
