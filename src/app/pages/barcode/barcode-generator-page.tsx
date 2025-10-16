@@ -58,7 +58,7 @@ export function BarcodeGeneratorPage({ barcodes }: BarcodeGeneratorPageProps) {
 	return (
 		<div className="container mx-auto max-w-6xl space-y-8 px-4 py-8">
 			<div className="space-y-2">
-				<h1 className="text-3xl font-bold tracking-tight">Barcode Generator</h1>
+				<h1 className="font-bold text-3xl tracking-tight">Barcode Generator</h1>
 				<p className="text-muted-foreground">
 					Generate, encode, and decode barcodes with ease
 				</p>
@@ -77,46 +77,50 @@ export function BarcodeGeneratorPage({ barcodes }: BarcodeGeneratorPageProps) {
 				{/* Right Column: Preview */}
 				<div className="space-y-6">
 					{decodedText ? (
-						<div className="rounded-lg border border-green-200 bg-green-50 p-6 space-y-3">
-							<h3 className="text-lg font-semibold text-green-900">
+						<div className="space-y-3 rounded-lg border border-green-200 bg-green-50 p-6">
+							<h3 className="font-semibold text-green-900 text-lg">
 								Decoded Result
 							</h3>
 							<div className="space-y-2">
 								<div>
-									<p className="text-sm font-medium text-green-700">Format</p>
-									<p className="text-lg font-mono text-green-900">
+									<p className="font-medium text-green-700 text-sm">Format</p>
+									<p className="font-mono text-green-900 text-lg">
 										{decodedText.format}
 									</p>
 								</div>
 								<div>
-									<p className="text-sm font-medium text-green-700">Text</p>
-									<p className="text-lg font-mono text-green-900 break-all">
+									<p className="font-medium text-green-700 text-sm">Text</p>
+									<p className="break-all font-mono text-green-900 text-lg">
 										{decodedText.text}
 									</p>
 								</div>
 							</div>
 						</div>
 					) : encodedText ? (
-						<div className="rounded-lg border border-blue-200 bg-blue-50 p-6 space-y-3">
-							<h3 className="text-lg font-semibold text-blue-900">
+						<div className="space-y-3 rounded-lg border border-blue-200 bg-blue-50 p-6">
+							<h3 className="font-semibold text-blue-900 text-lg">
 								Encoded Result
 							</h3>
 							<div className="space-y-2">
 								<div>
-									<p className="text-sm font-medium text-blue-700">Format</p>
-									<p className="text-lg font-mono text-blue-900">
+									<p className="font-medium text-blue-700 text-sm">Format</p>
+									<p className="font-mono text-blue-900 text-lg">
 										{encodedText.format}
 									</p>
 								</div>
 								<div>
-									<p className="text-sm font-medium text-blue-700">Original Text</p>
-									<p className="text-lg font-mono text-blue-900 break-all">
+									<p className="font-medium text-blue-700 text-sm">
+										Original Text
+									</p>
+									<p className="break-all font-mono text-blue-900 text-lg">
 										{encodedText.inputText}
 									</p>
 								</div>
 								<div>
-									<p className="text-sm font-medium text-blue-700">Encoded Text</p>
-									<p className="text-lg font-mono text-blue-900 break-all">
+									<p className="font-medium text-blue-700 text-sm">
+										Encoded Text
+									</p>
+									<p className="break-all font-mono text-blue-900 text-lg">
 										{encodedText.encodedText}
 									</p>
 								</div>

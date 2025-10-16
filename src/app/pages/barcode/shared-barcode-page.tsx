@@ -1,7 +1,12 @@
 import { AlertCircle } from "lucide-react";
 
 import { Button } from "@/app/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
+import {
+	Card,
+	CardContent,
+	CardHeader,
+	CardTitle,
+} from "@/app/components/ui/card";
 import { BarcodeDisplay } from "@/app/pages/barcode/barcode-display";
 import { DownloadBarcodeButton } from "@/app/pages/barcode/download-barcode-button";
 import { getSharedBarcode } from "@/app/pages/barcode/functions";
@@ -29,7 +34,8 @@ export async function SharedBarcodePage({
 					</CardHeader>
 					<CardContent className="space-y-4">
 						<p className="text-muted-foreground">
-							{result.error || "This barcode could not be found or has been deleted."}
+							{result.error ||
+								"This barcode could not be found or has been deleted."}
 						</p>
 						<Button asChild>
 							<a href={link("/")}>Go to Home</a>
@@ -45,7 +51,7 @@ export async function SharedBarcodePage({
 	return (
 		<div className="container mx-auto max-w-4xl px-4 py-8">
 			<div className="mb-6 space-y-2">
-				<h1 className="text-3xl font-bold tracking-tight">Shared Barcode</h1>
+				<h1 className="font-bold text-3xl tracking-tight">Shared Barcode</h1>
 				<p className="text-muted-foreground">
 					View and download this shared barcode
 				</p>
@@ -55,10 +61,8 @@ export async function SharedBarcodePage({
 				<CardHeader>
 					<div className="flex items-start justify-between">
 						<div>
-							<CardTitle>
-								{barcode.format} Barcode
-							</CardTitle>
-							<p className="mt-1 text-sm text-muted-foreground">
+							<CardTitle>{barcode.format} Barcode</CardTitle>
+							<p className="mt-1 text-muted-foreground text-sm">
 								Type: <span className="capitalize">{barcode.type}</span>
 							</p>
 						</div>
@@ -87,14 +91,14 @@ export async function SharedBarcodePage({
 						<div className="rounded-lg border border-gray-200 bg-white p-6">
 							<div className="space-y-3">
 								<div>
-									<p className="text-sm font-medium text-gray-700">Input</p>
-									<p className="font-mono text-sm text-gray-900 break-all">
+									<p className="font-medium text-gray-700 text-sm">Input</p>
+									<p className="break-all font-mono text-gray-900 text-sm">
 										{barcode.inputText}
 									</p>
 								</div>
 								<div>
-									<p className="text-sm font-medium text-gray-700">Output</p>
-									<p className="font-mono text-sm text-gray-900 break-all">
+									<p className="font-medium text-gray-700 text-sm">Output</p>
+									<p className="break-all font-mono text-gray-900 text-sm">
 										{barcode.outputData}
 									</p>
 								</div>
@@ -104,7 +108,7 @@ export async function SharedBarcodePage({
 
 					{/* Call to action */}
 					<div className="rounded-lg border border-primary/20 bg-primary/5 p-6 text-center">
-						<p className="mb-4 text-sm text-muted-foreground">
+						<p className="mb-4 text-muted-foreground text-sm">
 							Want to create your own barcodes?
 						</p>
 						<Button asChild>

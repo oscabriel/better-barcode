@@ -1,6 +1,11 @@
 import { format } from "date-fns";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
+import {
+	Card,
+	CardContent,
+	CardHeader,
+	CardTitle,
+} from "@/app/components/ui/card";
 import {
 	Table,
 	TableBody,
@@ -26,8 +31,8 @@ export function UserBarcodeHistory({ barcodes }: UserBarcodeHistoryProps) {
 					<CardTitle>Your Barcode History</CardTitle>
 				</CardHeader>
 				<CardContent>
-					<div className="rounded-lg border border-dashed border-gray-300 bg-gray-50 p-8 text-center">
-						<p className="text-sm text-gray-500">
+					<div className="rounded-lg border border-gray-300 border-dashed bg-gray-50 p-8 text-center">
+						<p className="text-gray-500 text-sm">
 							No barcodes yet. Generate one to get started!
 						</p>
 					</div>
@@ -67,7 +72,7 @@ export function UserBarcodeHistory({ barcodes }: UserBarcodeHistoryProps) {
 									<TableCell className="max-w-xs truncate font-mono text-xs">
 										{barcode.inputText}
 									</TableCell>
-									<TableCell className="text-sm text-muted-foreground">
+									<TableCell className="text-muted-foreground text-sm">
 										{format(barcode.createdAt, "MMM d, yyyy")}
 									</TableCell>
 									<TableCell className="text-right">

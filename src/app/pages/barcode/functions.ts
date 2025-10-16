@@ -11,14 +11,14 @@ import { barcode } from "@/db/schema";
 import { DB_LIMITS } from "@/lib/utils/constants";
 import {
 	type DeleteBarcodeInput,
+	deleteBarcodeSchema,
 	type EncodeTextInput,
+	encodeTextSchema,
 	type GenerateBarcodeInput,
 	type GetSharedBarcodeInput,
-	type SaveBarcodeInput,
-	deleteBarcodeSchema,
-	encodeTextSchema,
 	generateBarcodeSchema,
 	getSharedBarcodeSchema,
+	type SaveBarcodeInput,
 	saveBarcodeSchema,
 } from "@/lib/validators/barcode";
 
@@ -36,7 +36,10 @@ export async function generateBarcode(input: GenerateBarcodeInput) {
 			"html",
 			null,
 		);
-		const svgNode = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+		const svgNode = document.createElementNS(
+			"http://www.w3.org/2000/svg",
+			"svg",
+		);
 
 		// Generate the barcode
 		JsBarcode(svgNode, validated.text, {
@@ -86,7 +89,8 @@ export async function encodeText(input: EncodeTextInput) {
 			if (!encodedText) {
 				return {
 					success: false,
-					error: "Failed to encode text. The input may contain invalid characters for CODE128.",
+					error:
+						"Failed to encode text. The input may contain invalid characters for CODE128.",
 				};
 			}
 		} else {
@@ -239,7 +243,8 @@ export async function deleteBarcodeFromHistory(input: DeleteBarcodeInput) {
 		console.error("Delete barcode error:", error);
 		return {
 			success: false,
-			error: error instanceof Error ? error.message : "Failed to delete barcode",
+			error:
+				error instanceof Error ? error.message : "Failed to delete barcode",
 		};
 	}
 }
@@ -272,8 +277,7 @@ export async function getSharedBarcode(input: GetSharedBarcodeInput) {
 		console.error("Get shared barcode error:", error);
 		return {
 			success: false,
-			error:
-				error instanceof Error ? error.message : "Failed to fetch barcode",
+			error: error instanceof Error ? error.message : "Failed to fetch barcode",
 		};
 	}
 }

@@ -5,7 +5,12 @@ import { useId, useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/app/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/app/components/ui/card";
+import {
+	Card,
+	CardContent,
+	CardHeader,
+	CardTitle,
+} from "@/app/components/ui/card";
 import { Input } from "@/app/components/ui/input";
 import { Label } from "@/app/components/ui/label";
 import {
@@ -15,8 +20,17 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/app/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs";
-import { encodeText, generateBarcode, saveBarcodeToHistory } from "@/app/pages/barcode/functions";
+import {
+	Tabs,
+	TabsContent,
+	TabsList,
+	TabsTrigger,
+} from "@/app/components/ui/tabs";
+import {
+	encodeText,
+	generateBarcode,
+	saveBarcodeToHistory,
+} from "@/app/pages/barcode/functions";
 import { ImageUploadDecoder } from "@/app/pages/barcode/image-upload-decoder";
 import {
 	barcodeFormats,
@@ -34,10 +48,7 @@ interface BarcodeGeneratorFormProps {
 		inputText: string;
 		format: string;
 	}) => void;
-	onBarcodeDecoded?: (decoded: {
-		text: string;
-		format: string;
-	}) => void;
+	onBarcodeDecoded?: (decoded: { text: string; format: string }) => void;
 }
 
 export function BarcodeGeneratorForm({
@@ -49,7 +60,9 @@ export function BarcodeGeneratorForm({
 	const formatId = useId();
 
 	const [isPending, startTransition] = useTransition();
-	const [activeTab, setActiveTab] = useState<"generate" | "encode" | "decode">("generate");
+	const [activeTab, setActiveTab] = useState<"generate" | "encode" | "decode">(
+		"generate",
+	);
 
 	// Form for Generate/Encode
 	const form = useForm({
@@ -132,7 +145,10 @@ export function BarcodeGeneratorForm({
 				<CardTitle>Barcode Generator</CardTitle>
 			</CardHeader>
 			<CardContent>
-				<Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as typeof activeTab)}>
+				<Tabs
+					value={activeTab}
+					onValueChange={(v) => setActiveTab(v as typeof activeTab)}
+				>
 					<TabsList className="grid w-full grid-cols-3">
 						<TabsTrigger value="generate">Generate</TabsTrigger>
 						<TabsTrigger value="encode">Encode</TabsTrigger>
@@ -141,7 +157,7 @@ export function BarcodeGeneratorForm({
 
 					{/* Generate Tab */}
 					<TabsContent value="generate" className="space-y-4">
-						<p className="text-sm text-muted-foreground">
+						<p className="text-muted-foreground text-sm">
 							Generate a scannable barcode image from your text or numbers
 						</p>
 						<form
@@ -217,7 +233,7 @@ export function BarcodeGeneratorForm({
 
 					{/* Encode Tab */}
 					<TabsContent value="encode" className="space-y-4">
-						<p className="text-sm text-muted-foreground">
+						<p className="text-muted-foreground text-sm">
 							Encode text into a barcode-compatible format for external tools
 						</p>
 						<form
@@ -290,7 +306,7 @@ export function BarcodeGeneratorForm({
 
 					{/* Decode Tab */}
 					<TabsContent value="decode" className="space-y-4">
-						<p className="text-sm text-muted-foreground">
+						<p className="text-muted-foreground text-sm">
 							Upload a barcode image to decode its content
 						</p>
 						<ImageUploadDecoder onBarcodeDecoded={onBarcodeDecoded} />

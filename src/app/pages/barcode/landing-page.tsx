@@ -16,8 +16,9 @@ export function BarcodeLandingPage() {
 					</div>
 					<h1 className="mb-6 font-bold text-5xl">Better Barcode</h1>
 					<p className="mb-8 text-lg text-muted-foreground sm:text-xl">
-						Generate crisp, scannable barcodes instantly. Encode text, decode
-						images, and share with ease.
+						Generate scannable barcodes instantly.
+						<br />
+						Encode text, decode images, and share with ease.
 					</p>
 					<Button asChild size="lg" className="py-6 text-lg">
 						<a href={link("/sign-in")}>Get Started</a>
@@ -33,7 +34,7 @@ export function BarcodeLandingPage() {
 							</div>
 						</div>
 						<h3 className="mb-2 font-semibold text-lg">Generate</h3>
-						<p className="text-sm text-muted-foreground">
+						<p className="text-muted-foreground text-sm">
 							Create scannable barcodes from text or numbers in multiple formats
 							including CODE128, EAN13, and more
 						</p>
@@ -46,7 +47,7 @@ export function BarcodeLandingPage() {
 							</div>
 						</div>
 						<h3 className="mb-2 font-semibold text-lg">Encode & Decode</h3>
-						<p className="text-sm text-muted-foreground">
+						<p className="text-muted-foreground text-sm">
 							Encode text into barcode format or decode existing barcodes from
 							uploaded images
 						</p>
@@ -59,7 +60,7 @@ export function BarcodeLandingPage() {
 							</div>
 						</div>
 						<h3 className="mb-2 font-semibold text-lg">Share</h3>
-						<p className="text-sm text-muted-foreground">
+						<p className="text-muted-foreground text-sm">
 							Save your barcodes to your history and create shareable links for
 							easy distribution
 						</p>

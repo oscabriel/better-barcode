@@ -10,10 +10,7 @@ import { Label } from "@/app/components/ui/label";
 import { saveBarcodeToHistory } from "@/app/pages/barcode/functions";
 
 interface ImageUploadDecoderProps {
-	onBarcodeDecoded?: (decoded: {
-		text: string;
-		format: string;
-	}) => void;
+	onBarcodeDecoded?: (decoded: { text: string; format: string }) => void;
 }
 
 export function ImageUploadDecoder({
@@ -156,7 +153,7 @@ export function ImageUploadDecoder({
 			{/* Decoding Status */}
 			{isDecoding && (
 				<div className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-center">
-					<p className="text-sm text-blue-800">Decoding barcode...</p>
+					<p className="text-blue-800 text-sm">Decoding barcode...</p>
 				</div>
 			)}
 		</div>
